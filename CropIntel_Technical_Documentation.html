@@ -1,0 +1,2212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CropIntel - Technical Documentation</title>
+    <style>
+        body {
+            font-family: 'Calibri', 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #ffffff;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: #2c3e50;
+            page-break-after: avoid;
+        }
+
+        h1 {
+            font-size: 28px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 24px;
+            color: #27ae60;
+            margin-top: 30px;
+            border-bottom: 2px solid #27ae60;
+            padding-bottom: 5px;
+        }
+
+        h3 {
+            font-size: 20px;
+            color: #8e44ad;
+            margin-top: 25px;
+        }
+
+        h4 {
+            font-size: 18px;
+            color: #e67e22;
+            margin-top: 20px;
+        }
+
+        h5 {
+            font-size: 16px;
+            color: #34495e;
+            margin-top: 15px;
+        }
+
+        .toc {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .toc h2 {
+            margin-top: 0;
+            color: #495057;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .toc ol {
+            padding-left: 20px;
+        }
+
+        .toc li {
+            margin: 8px 0;
+        }
+
+        .toc a {
+            text-decoration: none;
+            color: #007bff;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+
+        pre {
+            background: #f4f4f4;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        code {
+            background: #f8f8f8;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        td {
+            padding: 10px;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .highlight-box {
+            background: #e8f4fd;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        ul, ol {
+            padding-left: 25px;
+        }
+
+        li {
+            margin: 5px 0;
+        }
+
+        strong {
+            color: #2c3e50;
+        }
+
+        em {
+            color: #7f8c8d;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, #3498db, #2ecc71);
+            margin: 30px 0;
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+
+        .no-break {
+            page-break-inside: avoid;
+        }
+
+        .architecture-diagram {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        @media print {
+            body { margin: 0; }
+            .page-break { page-break-before: always; }
+            .no-break { page-break-inside: avoid; }
+        }
+
+        .key-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .metric-card {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .metric-card h4 {
+            margin-top: 0;
+            color: #495057;
+        }
+
+        .section-summary {
+            background: #e3f2fd;
+            border: 1px solid #bbdefb;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+<h1>CropIntel - Technical Documentation</h1>
+
+<div class="toc">
+    <h2>Table of Contents</h2>
+    <ol>
+        <li><a href="#executive-summary">Executive Summary</a></li>
+        <li><a href="#system-architecture">System Architecture</a></li>
+        <li><a href="#frontend-architecture">Frontend Architecture (Flutter)</a></li>
+        <li><a href="#backend-services">Backend Services</a></li>
+        <li><a href="#database-design">Database Design</a></li>
+        <li><a href="#api-documentation">API Documentation</a></li>
+        <li><a href="#security-implementation">Security Implementation</a></li>
+        <li><a href="#personalized-news-feed">Personalized News Feed</a></li>
+        <li><a href="#iot-sensor-integration">IoT Sensor Integration & Real-time Data Collection</a></li>
+        <li><a href="#dependencies-technology-stack">Dependencies & Technology Stack</a></li>
+        <li><a href="#development-environment-setup">Development Environment Setup</a></li>
+        <li><a href="#deployment-architecture">Deployment Architecture</a></li>
+        <li><a href="#performance-considerations">Performance Considerations</a></li>
+        <li><a href="#future-enhancements">Future Enhancements</a></li>
+    </ol>
+</div>
+
+<hr>
+
+<div class="page-break"></div>
+
+<h2 id="executive-summary">Executive Summary</h2>
+
+<div class="section-summary">
+    <p><strong>CropIntel</strong> is a comprehensive AI-powered agricultural assistant application designed to help farmers and agricultural professionals make informed decisions about their crops. Built with modern technologies including Flutter for cross-platform mobile development, FastAPI/Flask for backend services, and advanced AI models for plant disease detection and agricultural advice.</p>
+</div>
+
+<h3>Key Metrics</h3>
+<div class="key-metrics">
+    <div class="metric-card">
+        <h4>Frontend</h4>
+        <p>Flutter 3.x with Dart SDK ^3.9.2</p>
+    </div>
+    <div class="metric-card">
+        <h4>Backend</h4>
+        <p>Multi-service architecture (3 Python services)</p>
+    </div>
+    <div class="metric-card">
+        <h4>Database</h4>
+        <p>MongoDB Atlas with GridFS for file storage</p>
+    </div>
+    <div class="metric-card">
+        <h4>AI Integration</h4>
+        <p>Ollama LLM (llama3.2-vision:11b) + Google Gemini 2.0 Flash</p>
+    </div>
+    <div class="metric-card">
+        <h4>Platform Support</h4>
+        <p>Android (primary), Windows, Web</p>
+    </div>
+    <div class="metric-card">
+        <h4>Real-time Features</h4>
+        <p>Socket.IO for live chat and notifications</p>
+    </div>
+</div>
+
+<h3>Core Value Proposition</h3>
+<ol>
+    <li><strong>AI-Powered Plant Disease Detection</strong> - Upload crop photos for instant disease analysis</li>
+    <li><strong>Intelligent Agricultural Assistant</strong> - Chat with LLM for farming advice</li>
+    <li><strong>Personalized News Feed</strong> - AI-generated agricultural news based on user profile</li>
+    <li><strong>Secure User Management</strong> - OTP-based authentication with biometric login</li>
+    <li><strong>IoT Readiness</strong> - BLE integration for ESP32 sensors</li>
+</ol>
+
+<hr>
+
+<div class="page-break"></div>
+
+<h2 id="system-architecture">System Architecture</h2>
+
+<h3>High-Level Architecture Overview</h3>
+
+<p>CropIntel follows a <strong>microservices architecture</strong> with clear separation of concerns:</p>
+
+<div class="architecture-diagram">
+┌───────────────────────────────────────────────────────────┐
+│                 📱 Flutter Mobile Client                   │
+│    • Cross-platform UI (Android, Windows, Web)            │
+│    • State Management (Provider + BLoC patterns)          │
+│    • Local Authentication (Biometrics)                    │
+│    • Real-time Socket.IO client                          │
+│    • BLE Integration (ESP32 sensors)                      │
+└─────────────┬───────────────┬───────────────┬─────────────┘
+              │               │               │
+              ▼               ▼               ▼
+    ┌─────────────────┐ ┌─────────────┐ ┌──────────────┐
+    │   Flask API     │ │ FastAPI AI  │ │ News Service │
+    │   (Port 5000)   │ │ (Port 8000) │ │ (Port 8001)  │
+    │                 │ │             │ │              │
+    │ • Auth & OTP    │ │ • AI Chat   │ │ • Gemini AI  │
+    │ • User Profiles │ │ • Plant     │ │ • News Gen   │
+    │ • Chat Storage  │ │   Disease   │ │ • Content    │
+    │ • Socket.IO     │ │   Detection │ │   Management │
+    │ • File Upload   │ │ • Ollama    │ │              │
+    └─────────┬───────┘ │   Interface │ └──────┬───────┘
+              │         └──────┬──────┘        │
+              │                │               │
+              ▼                ▼               ▼
+    ┌─────────────────┐ ┌─────────────┐ ┌──────────────┐
+    │ MongoDB Atlas   │ │ Ollama LLM  │ │ Google       │
+    │                 │ │ Server      │ │ Gemini API   │
+    │ • User Data     │ │ (Port 11434)│ │              │
+    │ • Chat History  │ │             │ │ • Gemini 2.0 │
+    │ • Communities   │ │ • llama3.2  │ │   Flash      │
+    │ • File Storage  │ │   -vision   │ │ • News Gen   │
+    │   (GridFS)      │ │   :11b      │ │ • AI Content │
+    └─────────────────┘ └─────────────┘ └──────────────┘
+</div>
+
+<h3>Service Communication Patterns</h3>
+
+<ol>
+    <li><strong>Synchronous HTTP/HTTPS</strong>: Client ↔ All Services</li>
+    <li><strong>Asynchronous Socket.IO</strong>: Client ↔ Flask (Real-time chat)</li>
+    <li><strong>Internal HTTP</strong>: FastAPI ↔ Ollama Server</li>
+    <li><strong>External API</strong>: News Service ↔ Google Gemini API</li>
+</ol>
+
+<h3>Data Flow Architecture</h3>
+
+<h4>User Authentication Flow</h4>
+<pre><code>Mobile App → Flask API → MongoDB → OTP Email → User Verification</code></pre>
+
+<h4>Plant Disease Detection Flow</h4>
+<pre><code>Mobile App → Camera/Gallery → FastAPI → Ollama Vision Model → Disease Analysis Result</code></pre>
+
+<h4>Chat Conversation Flow</h4>
+<pre><code>Mobile App → Socket.IO → Flask API → MongoDB (Storage) → FastAPI → Ollama LLM → Response</code></pre>
+
+<h4>News Generation Flow</h4>
+<pre><code>Mobile App → News Service → User Preferences → Gemini API → Generated Articles → MongoDB</code></pre>
+
+<hr>
+
+<div class="page-break"></div>
+
+<h2 id="frontend-architecture">Frontend Architecture (Flutter)</h2>
+
+<h3>Application Structure</h3>
+
+<p>The Flutter frontend follows a <strong>feature-based modular architecture</strong> with clear separation between UI, business logic, and data layers:</p>
+
+<pre><code>lib/
+├── main.dart                     # App entry point & MaterialApp setup
+├── app_language_controller.dart  # I18n state management
+├── user_session.dart            # Singleton session management
+├── api_service.dart             # HTTP client service layer
+├──
+├── screens/                     # Main application screens
+│   ├── splash_screen.dart       # Animated startup screen
+│   ├── login_screen.dart        # Authentication with biometrics
+│   ├── signup_screen.dart       # OTP-verified registration
+│   ├── home_screen.dart         # Main dashboard (tabbed)
+│   ├── ai_chat_screen.dart      # AI conversation interface
+│   ├── profile_screen.dart      # User profile management
+│   └── personalization_screen.dart # User preferences
+│
+└── features/                    # Feature modules (new architecture)
+    └── chat/
+        ├── models/              # Data models & entities
+        │   ├── message_model.dart
+        │   ├── community_model.dart
+        │   ├── conversation_model.dart
+        │   └── join_request_model.dart
+        ├── providers/           # State management (BLoC pattern)
+        │   ├── chat_provider.dart
+        │   └── community_provider.dart
+        ├── services/            # Business logic layer
+        │   ├── chat_service.dart
+        │   ├── socket_service.dart
+        │   └── media_upload_service.dart
+        ├── screens/             # Feature UI screens
+        │   ├── chat_tab_screen.dart
+        │   ├── chat_screen.dart
+        │   ├── community_chat_screen.dart
+        │   └── create_community_screen.dart
+        └── widgets/             # Reusable UI components
+            ├── message_bubble.dart
+            ├── chat_input_bar.dart
+            ├── typing_indicator.dart
+            └── voice_recorder_widget.dart
+</code></pre>
+
+<h3>State Management Architecture</h3>
+
+<p>The application uses a <strong>hybrid state management approach</strong>:</p>
+
+<h4>1. Provider Pattern (Simple State)</h4>
+<pre><code class="dart">// Language and theme management
+ChangeNotifierProvider&lt;AppLanguageController&gt;
+
+// User session management
+Singleton pattern in UserSession class
+</code></pre>
+
+<h4>2. BLoC Pattern (Complex State)</h4>
+<pre><code class="dart">// Chat feature state management
+ChatProvider extends ChangeNotifier {
+  List&lt;Message&gt; messages = [];
+  bool isLoading = false;
+
+  Future&lt;void&gt; sendMessage(String content) async {
+    // Business logic
+  }
+}
+
+// Community management
+CommunityProvider extends ChangeNotifier {
+  List&lt;Community&gt; communities = [];
+  Community? selectedCommunity;
+}
+</code></pre>
+
+<h3>Key Architectural Patterns</h3>
+
+<h4>1. Repository Pattern</h4>
+<pre><code class="dart">class ChatService {
+  final ApiService _apiService;
+  final SocketService _socketService;
+
+  Future&lt;List&lt;Message&gt;&gt; getChatHistory() async {
+    // Data fetching logic
+  }
+}
+</code></pre>
+
+<h4>2. Service Layer Architecture</h4>
+<pre><code class="dart">class ApiService {
+  static const String _base = 'http://192.168.1.2:5000';
+
+  // Centralized HTTP client
+  Future&lt;Map&lt;String, dynamic&gt;&gt; post(String endpoint, Map&lt;String, dynamic&gt; data);
+  Future&lt;Map&lt;String, dynamic&gt;&gt; get(String endpoint);
+}
+</code></pre>
+
+<h4>3. Singleton Pattern</h4>
+<pre><code class="dart">class UserSession {
+  static final UserSession _instance = UserSession._internal();
+
+  String? userId;
+  String? username;
+  Map&lt;String, dynamic&gt;? personalization;
+
+  factory UserSession() =&gt; _instance;
+}
+</code></pre>
+
+<h3>UI/UX Architecture</h3>
+
+<h4>Theme & Design System</h4>
+<pre><code class="dart">ThemeData(
+  colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+  useMaterial3: true,
+  scaffoldBackgroundColor: const Color(0xFF000000), // Dark theme
+  canvasColor: const Color(0xFF000000),
+)
+</code></pre>
+
+<h4>Navigation Architecture</h4>
+<ul>
+    <li><strong>Bottom Tab Navigation</strong>: Primary navigation between main features</li>
+    <li><strong>Named Routes</strong>: For deep-linking and navigation management</li>
+    <li><strong>Modal Screens</strong>: For secondary actions (profile editing, settings)</li>
+</ul>
+
+<h4>Animation & Interactions</h4>
+<pre><code class="dart">// Lottie animations for enhanced UX
+lottie: ^3.1.3
+
+// Shimmer loading effects
+shimmer: ^3.0.0
+
+// Progress indicators
+percent_indicator: ^4.2.3
+</code></pre>
+
+<h3>Platform-Specific Implementations</h3>
+
+<h4>Android Configuration</h4>
+<pre><code class="xml">&lt;!-- AndroidManifest.xml --&gt;
+&lt;uses-permission android:name="android.permission.CAMERA" /&gt;
+&lt;uses-permission android:name="android.permission.READ_MEDIA_IMAGES" /&gt;
+&lt;uses-permission android:name="android.permission.BLUETOOTH_SCAN" /&gt;
+&lt;uses-permission android:name="android.permission.USE_BIOMETRIC" /&gt;
+
+&lt;application android:usesCleartextTraffic="true"&gt;
+</code></pre>
+
+<h4>Windows Configuration</h4>
+<pre><code class="cmake"># Generated plugin registration for Windows desktop
+add_subdirectory(flutter)
+</code></pre>
+
+<h4>Biometric Authentication Integration</h4>
+<pre><code class="dart">import 'package:local_auth/local_auth.dart';
+
+final LocalAuthentication auth = LocalAuthentication();
+bool canCheckBiometrics = await auth.canCheckBiometrics;
+bool didAuthenticate = await auth.authenticate(
+  localizedReason: 'Please authenticate to access CropIntel'
+);
+</code></pre>
+
+<h3>Performance Optimizations</h3>
+
+<ol>
+    <li><strong>Lazy Loading</strong>: Feature modules loaded on-demand</li>
+    <li><strong>Image Caching</strong>: <code>cached_network_image</code> for efficient image loading</li>
+    <li><strong>State Persistence</strong>: <code>shared_preferences</code> for offline capability</li>
+    <li><strong>Memory Management</strong>: Proper disposal of controllers and streams</li>
+</ol>
+
+<hr>
+
+<div class="page-break"></div>
+
+<h2 id="backend-services">Backend Services</h2>
+
+<h3>Service Overview</h3>
+
+<p>The backend consists of <strong>three specialized microservices</strong>, each handling specific domain responsibilities:</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Service</th>
+            <th>Framework</th>
+            <th>Port</th>
+            <th>Primary Responsibility</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Main API</td>
+            <td>Flask + Socket.IO</td>
+            <td>5000</td>
+            <td>Authentication, Profiles, Chat Storage</td>
+        </tr>
+        <tr>
+            <td>AI Service</td>
+            <td>FastAPI</td>
+            <td>8000</td>
+            <td>Plant Disease Detection, AI Chat</td>
+        </tr>
+        <tr>
+            <td>News Service</td>
+            <td>Flask</td>
+            <td>8001</td>
+            <td>News Generation via Gemini AI</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>1. Main API Service (Flask - Port 5000)</h3>
+
+<div class="highlight-box">
+    <strong>File</strong>: <code>backend/app.py</code>
+</div>
+
+<h4>Core Responsibilities</h4>
+<ul>
+    <li>🔐 User authentication and OTP management</li>
+    <li>👤 Profile management and image uploads</li>
+    <li>💬 Chat history persistence</li>
+    <li>🔄 Real-time messaging via Socket.IO</li>
+    <li>📁 File storage with GridFS</li>
+</ul>
+
+<h4>Architecture Patterns</h4>
+<pre><code class="python"># Extensions pattern for modular Socket.IO
+try:
+    from extensions import init_extensions, socketio
+    # Enables chat socket events
+except Exception:
+    socketio = None  # Graceful degradation
+
+# MongoDB connection pattern
+client = MongoClient("mongodb+srv://...")
+db = client["cropintel"]
+users_collection = db["users"]
+chat_collection = db["chat_sessions"]
+</code></pre>
+
+<h4>Key Features Implementation</h4>
+
+<h5>OTP Authentication System</h5>
+<pre><code class="python"># In-memory OTP storage with expiration
+otp_storage = {}
+OTP_EXPIRY_SECONDS = 300  # 5 minutes
+
+def send_otp_email(email, otp):
+    msg = MIMEMultipart()
+    msg['From'] = SENDER_EMAIL
+    msg['To'] = email
+    msg['Subject'] = "CropIntel - Verification Code"
+
+    # HTML email template with OTP
+    body = f"""
+    &lt;div style='font-family: Arial, sans-serif;'&gt;
+        &lt;h2&gt;CropIntel Verification&lt;/h2&gt;
+        &lt;p&gt;Your verification code is: &lt;strong&gt;{otp}&lt;/strong&gt;&lt;/p&gt;
+        &lt;p&gt;This code will expire in 5 minutes.&lt;/p&gt;
+    &lt;/div&gt;
+    """
+</code></pre>
+
+<h5>Socket.IO Real-time Chat</h5>
+<pre><code class="python"># Chat namespace for real-time messaging
+@app.route('/chat')
+@socketio.on('connect', namespace='/chat')
+def handle_connect():
+    print(f'Client connected: {request.sid}')
+
+@socketio.on('send_message', namespace='/chat')
+def handle_message(data):
+    # Store in MongoDB and broadcast
+    chat_collection.insert_one(message_data)
+    socketio.emit('receive_message', message_data, namespace='/chat')
+</code></pre>
+
+<h5>GridFS File Storage</h5>
+<pre><code class="python">from gridfs import GridFS
+fs = GridFS(db)
+
+@app.route('/profile/upload-image', methods=['POST'])
+def upload_profile_image():
+    if 'file' in request.files:
+        file = request.files['file']
+        file_id = fs.put(file, filename=secure_filename(file.filename))
+        # Update user profile with file reference
+</code></pre>
+
+<h3>2. AI Service (FastAPI - Port 8000)</h3>
+
+<div class="highlight-box">
+    <strong>File</strong>: <code>backend/multi_role_ai_server.py</code>
+</div>
+
+<h4>Core Responsibilities</h4>
+<ul>
+    <li>🌱 Plant disease detection via image analysis</li>
+    <li>🤖 Agricultural Q&A via Ollama LLM</li>
+    <li>🔍 Health monitoring of AI models</li>
+    <li>⚡ High-performance async operations</li>
+</ul>
+
+<h4>FastAPI Architecture</h4>
+<pre><code class="python">from fastapi import FastAPI, UploadFile, HTTPException
+import httpx
+import asyncio
+
+app = FastAPI(
+    title="CropIntel AI Service",
+    description="Plant disease detection and agricultural chat",
+    version="1.0.0"
+)
+
+# Async HTTP client for Ollama communication
+async def query_ollama_vision(image_data: bytes, prompt: str):
+    async with httpx.AsyncClient(timeout=60.0) as client:
+        response = await client.post(
+            "http://localhost:11434/api/generate",
+            json={
+                "model": "llama3.2-vision:11b",
+                "prompt": prompt,
+                "images": [base64_image],
+                "stream": False
+            }
+        )
+</code></pre>
+
+<h4>Plant Disease Detection Pipeline</h4>
+<pre><code class="python">@app.post("/analyze-plant")
+async def analyze_plant_disease(file: UploadFile = File(...)):
+    # 1. Image validation and preprocessing
+    if not file.content_type.startswith('image/'):
+        raise HTTPException(400, "Invalid image format")
+
+    # 2. Convert to base64 for Ollama
+    image_data = await file.read()
+    base64_image = base64.b64encode(image_data).decode('utf-8')
+
+    # 3. AI analysis with specialized prompt
+    prompt = """
+    Analyze this crop/plant image for diseases, pests, or deficiencies.
+    Provide:
+    1. Disease/problem identification
+    2. Confidence level (0-100%)
+    3. Recommended treatment
+    4. Prevention measures
+    """
+
+    # 4. Return structured response
+    return {
+        "disease": analysis["disease"],
+        "confidence": analysis["confidence"],
+        "treatment": analysis["treatment"],
+        "prevention": analysis["prevention"]
+    }
+</code></pre>
+
+<h3>3. News Service (Flask - Port 8001)</h3>
+
+<div class="highlight-box">
+    <strong>File</strong>: <code>backend/newsfeed.py</code>
+</div>
+
+<h4>Core Responsibilities</h4>
+<ul>
+    <li>📰 AI-powered news generation via Gemini API</li>
+    <li>🎯 Personalized content based on user preferences</li>
+    <li>📊 Content management and caching</li>
+    <li>🔄 Scheduled news updates</li>
+</ul>
+
+<h4>Gemini Integration Architecture</h4>
+<pre><code class="python">import google.generativeai as genai
+
+# Configure Gemini API
+genai.configure(api_key="GEMINI_API_KEY")
+model = genai.GenerativeModel('gemini-2.0-flash-exp')
+
+@app.route('/news-feed', methods=['POST'])
+def generate_news_feed():
+    user_preferences = request.json
+
+    # Generate personalized prompt
+    prompt = f"""
+    Generate 8 agricultural news articles for:
+    - Region: {user_preferences.get('region')}
+    - Crop Type: {user_preferences.get('crop_type')}
+    - Soil Type: {user_preferences.get('soil_type')}
+
+    Include: weather updates, market prices, farming techniques,
+    government schemes, technology news, pest alerts.
+
+    Format: JSON array with title, content, category, date.
+    """
+
+    # AI generation and response formatting
+    response = model.generate_content(prompt)
+    articles = parse_gemini_response(response.text)
+
+    # Cache in MongoDB for performance
+    news_collection.insert_many(articles)
+
+    return {"articles": articles, "generated_at": datetime.now()}
+</code></pre>
+
+<hr>
+
+<div class="page-break"></div>
+
+<h2 id="database-design">Database Design</h2>
+
+<h3>MongoDB Atlas Architecture</h3>
+
+<p>CropIntel uses <strong>MongoDB Atlas</strong> as the primary database with a document-based data model optimized for the application's requirements.</p>
+
+<h4>Database Schema Overview</h4>
+
+<pre><code>cropintel (Database)
+├── users                    # User authentication and profiles
+├── chat_sessions            # AI chat history
+├── communities             # Community groups (feature module)
+├── conversations           # Direct messages (feature module)
+├── join_requests           # Community join requests
+├── news_articles           # Generated news content
+└── fs.files & fs.chunks    # GridFS file storage
+</code></pre>
+
+<h3>Collection Schemas</h3>
+
+<h4>1. Users Collection</h4>
+
+<div class="highlight-box">
+    <strong>Purpose</strong>: Store user authentication data, profiles, and personalization settings
+</div>
+
+<pre><code class="javascript">{
+  _id: ObjectId("..."),
+  user_id: "unique_username_or_email",     // Primary identifier
+  email: "user@example.com",               // Unique email
+  name: "Full Name",
+  password_hash: "bcrypt_hashed_password", // Secure password storage
+
+  // Profile information
+  profile_image: {
+    filename: "profile_123.jpg",
+    url: "/uploads/profile_images/profile_123.jpg",
+    file_id: ObjectId("...")               // GridFS reference
+  },
+
+  // Personalization settings
+  personalization: {
+    age: 35,
+    gender: "Male",
+    crop_type: "Rice",
+    region: "South India",
+    soil_type: "Loamy",
+    farming_experience: "5+ years",
+    farm_size: "2-5 acres"
+  },
+
+  // Authentication metadata
+  created_at: ISODate("2024-03-24T10:30:00Z"),
+  last_login: ISODate("2024-03-24T15:45:00Z"),
+  is_verified: true,
+
+  // Feature flags
+  features: {
+    biometric_enabled: true,
+    notifications_enabled: true,
+    location_sharing: false
+  }
+}
+</code></pre>
+
+<h4>2. Chat Sessions Collection</h4>
+
+<div class="highlight-box">
+    <strong>Purpose</strong>: Store AI chat conversations and history
+</div>
+
+<pre><code class="javascript">{
+  _id: ObjectId("..."),
+  user_id: "user123",                      // Foreign key to users
+  session_id: "session_uuid_12345",       // Unique session identifier
+  title: "Plant Disease Discussion",       // Chat session title
+
+  // Message array with detailed structure
+  messages: [
+    {
+      message_id: "msg_001",
+      text: "My tomato plants have yellow leaves",
+      is_user: true,
+      timestamp: ISODate("2024-03-24T10:30:00Z"),
+      time: "10:30 AM",                    // Formatted time for UI
+
+      // Image analysis data
+      has_image: true,
+      image_data: {
+        filename: "tomato_leaves.jpg",
+        file_id: ObjectId("..."),          // GridFS reference
+        analysis_result: {
+          disease: "Early Blight",
+          confidence: 85,
+          treatment: "Apply fungicide spray",
+          prevention: "Improve air circulation"
+        }
+      }
+    },
+    {
+      message_id: "msg_002",
+      text: "Based on the image analysis, your tomato plants...",
+      is_user: false,                      // AI response
+      timestamp: ISODate("2024-03-24T10:31:00Z"),
+      time: "10:31 AM",
+
+      // AI metadata
+      ai_metadata: {
+        model_used: "llama3.2-vision:11b",
+        processing_time_ms: 2500,
+        confidence_score: 0.92
+      }
+    }
+  ],
+
+  // Session metadata
+  created_at: ISODate("2024-03-24T10:30:00Z"),
+  updated_at: ISODate("2024-03-24T10:31:00Z"),
+  message_count: 2,
+
+  // Categorization
+  tags: ["plant_disease", "tomato", "early_blight"],
+  category: "disease_diagnosis"
+}
+</code></pre>
+
+<h3>Database Indexes and Performance</h3>
+
+<h4>1. Critical Performance Indexes</h4>
+<pre><code class="javascript">// Users collection
+db.users.createIndex({ "user_id": 1 }, { unique: true })
+db.users.createIndex({ "email": 1 }, { unique: true })
+
+// Chat sessions collection
+db.chat_sessions.createIndex({ "user_id": 1, "updated_at": -1 })
+db.chat_sessions.createIndex({ "session_id": 1 }, { unique: true })
+
+// Communities collection
+db.communities.createIndex({ "community_id": 1 }, { unique: true })
+db.communities.createIndex({ "members.user_id": 1 })
+
+// News articles collection
+db.news_articles.createIndex({ "target_audience.regions": 1, "published_at": -1 })
+db.news_articles.createIndex({ "category": 1, "published_at": -1 })
+</code></pre>
+
+<h4>2. Data Retention Policies</h4>
+<ul>
+    <li><strong>Chat Sessions</strong>: Retained indefinitely (user-controlled deletion)</li>
+    <li><strong>News Articles</strong>: Auto-expire after 90 days</li>
+    <li><strong>GridFS Files</strong>: Orphaned files cleaned up weekly</li>
+    <li><strong>Conversation Messages</strong>: Retained for 2 years</li>
+</ul>
+
+<h3>Database Security & Compliance</h3>
+
+<ol>
+    <li><strong>Connection Security</strong>: TLS encryption for all connections</li>
+    <li><strong>Access Control</strong>: Role-based access with least privilege</li>
+    <li><strong>Data Encryption</strong>: Encryption at rest for sensitive fields</li>
+    <li><strong>Backup Strategy</strong>: Daily automated backups with 30-day retention</li>
+    <li><strong>Audit Logging</strong>: All database operations logged for compliance</li>
+</ol>
+
+<hr>
+
+<div class="page-break"></div>
+
+<h2 id="api-documentation">API Documentation</h2>
+
+<h3>Main API Service (Flask - Port 5000)</h3>
+
+<h4>Authentication Endpoints</h4>
+
+<h5>Send OTP for Registration</h5>
+<pre><code class="http">POST /send-otp
+Content-Type: application/json
+
+Request Body:
+{
+  "email": "farmer@example.com"
+}
+
+Response: 200 OK
+{
+  "success": true,
+  "message": "OTP sent successfully"
+}
+</code></pre>
+
+<h5>User Registration</h5>
+<pre><code class="http">POST /register
+Content-Type: application/json
+
+Request Body:
+{
+  "email": "farmer@example.com",
+  "otp": "123456",
+  "name": "John Farmer",
+  "user_id": "johnfarmer123",
+  "password": "securepassword"
+}
+
+Response: 200 OK
+{
+  "success": true,
+  "message": "Registration successful"
+}
+</code></pre>
+
+<h4>Profile Management Endpoints</h4>
+
+<h5>Update Profile</h5>
+<pre><code class="http">POST /profile/update
+Content-Type: application/json
+
+Request Body:
+{
+  "user_id": "johnfarmer123",
+  "name": "John Updated Farmer"
+}
+
+Response: 200 OK
+{
+  "success": true,
+  "message": "Profile updated successfully"
+}
+</code></pre>
+
+<h3>AI Service (FastAPI - Port 8000)</h3>
+
+<h4>Plant Disease Detection</h4>
+<pre><code class="http">POST /analyze-plant
+Content-Type: multipart/form-data
+
+Form Data:
+- file: [plant image file]
+
+Response: 200 OK
+{
+  "disease": "Early Blight",
+  "confidence": 85.5,
+  "treatment": "Apply copper-based fungicide spray every 7-10 days",
+  "prevention": "Ensure proper spacing, avoid overhead watering",
+  "severity": "moderate",
+  "affected_parts": ["leaves", "stems"],
+  "analysis_time_ms": 2500
+}
+</code></pre>
+
+<h4>Agricultural Chat</h4>
+<pre><code class="http">POST /chat
+Content-Type: application/json
+
+Request Body:
+{
+  "message": "What is the best fertilizer for rice crops?",
+  "context": {
+    "crop_type": "Rice",
+    "region": "South India",
+    "soil_type": "Clayey"
+  }
+}
+
+Response: 200 OK
+{
+  "response": "For rice crops in South India with clayey soil...",
+  "confidence": 0.92,
+  "timestamp": "2024-03-24T15:30:00Z",
+  "sources": ["agricultural_database", "expert_knowledge"]
+}
+</code></pre>
+
+<hr>
+
+<div class="page-break"></div>
+
+<h2 id="security-implementation">Security Implementation</h2>
+
+<h3>1. Authentication Security</h3>
+
+<h4>OTP-Based Verification</h4>
+<ul>
+    <li><strong>Email OTP</strong>: 6-digit numeric codes with 5-minute expiration</li>
+    <li><strong>Rate Limiting</strong>: Maximum 3 OTP requests per email per hour</li>
+    <li><strong>Secure Storage</strong>: OTPs stored in-memory with automatic cleanup</li>
+</ul>
+
+<h4>Password Security</h4>
+<pre><code class="python"># Password hashing with bcrypt
+from werkzeug.security import generate_password_hash, check_password_hash
+
+password_hash = generate_password_hash(password, method='pbkdf2:sha256')
+is_valid = check_password_hash(stored_hash, provided_password)
+</code></pre>
+
+<h4>Biometric Authentication</h4>
+<ul>
+    <li><strong>Local Auth</strong>: Fingerprint/Face ID handled on-device</li>
+    <li><strong>Fallback</strong>: Password authentication if biometrics fail</li>
+    <li><strong>Privacy</strong>: Biometric data never transmitted to servers</li>
+</ul>
+
+<h3>2. Data Security</h3>
+
+<h4>Input Validation</h4>
+<pre><code class="python"># Email validation
+email_pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
+if not re.match(email_pattern, email):
+    raise ValidationError("Invalid email format")
+
+# File upload validation
+ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif'}
+MAX_FILE_SIZE = 5 * 1024 * 1024  # 5MB limit
+</code></pre>
+
+<h4>SQL Injection Prevention</h4>
+<ul>
+    <li><strong>MongoDB</strong>: NoSQL injection protection via PyMongo</li>
+    <li><strong>Parameterized Queries</strong>: All user inputs properly sanitized</li>
+    <li><strong>Input Sanitization</strong>: HTML and script tag filtering</li>
+</ul>
+
+<h3>3. API Security</h3>
+
+<h4>CORS Configuration</h4>
+<pre><code class="python">from flask_cors import CORS
+
+CORS(app, resources={
+    r"/api/*": {
+        "origins": ["http://localhost", "https://cropintel.app"],
+        "methods": ["GET", "POST", "PUT", "DELETE"],
+        "allow_headers": ["Content-Type", "Authorization"]
+    }
+})
+</code></pre>
+
+<h4>Rate Limiting</h4>
+<ul>
+    <li><strong>API Endpoints</strong>: 100 requests per minute per IP</li>
+    <li><strong>File Uploads</strong>: 10 uploads per hour per user</li>
+    <li><strong>AI Services</strong>: 20 requests per minute per user</li>
+</ul>
+
+<h3>4. File Security</h3>
+
+<h4>Upload Security</h4>
+<ul>
+    <li><strong>File Type Validation</strong>: MIME type and extension checking</li>
+    <li><strong>Virus Scanning</strong>: Integration with ClamAV for uploaded files</li>
+    <li><strong>Content Filtering</strong>: Image content moderation for inappropriate content</li>
+    <li><strong>Storage Security</strong>: GridFS with access controls</li>
+</ul>
+
+<h3>5. Communication Security</h3>
+
+<h4>HTTPS/TLS</h4>
+<ul>
+    <li><strong>Production</strong>: Full TLS 1.3 encryption</li>
+    <li><strong>Development</strong>: Cleartext allowed for local testing</li>
+    <li><strong>Certificate Management</strong>: Automated Let's Encrypt integration</li>
+</ul>
+
+<hr>
+
+<div class="page-break"></div>
+
+<h2 id="personalized-news-feed">Personalized News Feed</h2>
+
+<div class="section-summary">
+    <p><strong>The Personalized News Feed</strong> is a core feature of CropIntel that delivers curated agricultural news, weather updates, market prices, and farming advisories tailored to each farmer's specific needs. The system aggregates content from multiple news sources and uses intelligent filtering and ranking algorithms to prioritize the most relevant articles based on user profiles.</p>
+</div>
+
+<h3>Architecture Overview</h3>
+
+<div class="architecture-diagram">
+┌───────────────────────────────────────────────────────────────┐
+│                    CropIntel News System                      │
+├───────────────────────────────────────────────────────────────┤
+│                                                               │
+│  ┌──────────────┐         ┌──────────────┐                  │
+│  │  GNews API   │────────>│              │                  │
+│  │ (Primary)    │         │   News Feed  │                  │
+│  └──────────────┘         │   Service    │                  │
+│                           │              │                  │
+│  ┌──────────────┐         │ (Port 5001)  │                  │
+│  │  SerpAPI     │────────>│              │                  │
+│  │ (Fallback)   │         └──────┬───────┘                  │
+│  └──────────────┘                │                          │
+│                                   │                          │
+│                          ┌────────▼──────────┐               │
+│                          │   MongoDB Atlas   │               │
+│                          │  news_articles    │               │
+│                          │  (7-day TTL)      │               │
+│                          └────────┬──────────┘               │
+│                                   │                          │
+│                          ┌────────▼──────────┐               │
+│                          │ Personalization   │               │
+│                          │ Engine            │               │
+│                          │ - Profile mapping │               │
+│                          │ - Relevance score │               │
+│                          └────────┬──────────┘               │
+│                                   │                          │
+│                          ┌────────▼──────────┐               │
+│                          │  Flutter App      │               │
+│                          │  - Home Screen    │               │
+│                          │  - News Detail    │               │
+│                          └───────────────────┘               │
+│                                                               │
+└───────────────────────────────────────────────────────────────┘
+</div>
+
+<h3>System Components</h3>
+
+<div class="key-metrics">
+    <div class="metric-card">
+        <h4>📰 News Service</h4>
+        <p><strong>Port:</strong> 5001<br>
+        <strong>Framework:</strong> Flask + APScheduler<br>
+        <strong>Refresh:</strong> Daily at 06:00 IST</p>
+    </div>
+    <div class="metric-card">
+        <h4>🌐 News Sources</h4>
+        <p><strong>Primary:</strong> GNews API<br>
+        <strong>Fallback:</strong> SerpAPI<br>
+        <strong>Quota:</strong> 10 requests/day</p>
+    </div>
+    <div class="metric-card">
+        <h4>💾 Storage</h4>
+        <p><strong>Collection:</strong> news_articles<br>
+        <strong>TTL:</strong> 7 days auto-expire<br>
+        <strong>Indexes:</strong> Full-text + TTL</p>
+    </div>
+    <div class="metric-card">
+        <h4>🎯 Personalization</h4>
+        <p><strong>Based on:</strong> Crop, Region, Soil<br>
+        <strong>Scoring:</strong> Category + Content<br>
+        <strong>Languages:</strong> Multi-lingual</p>
+    </div>
+</div>
+
+<h3>News Categories</h3>
+
+<p>The system provides 8 specialized agricultural news categories:</p>
+
+<table>
+    <tr>
+        <th>Category</th>
+        <th>Icon</th>
+        <th>Color</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td><strong>Disease Alerts</strong></td>
+        <td>🦠</td>
+        <td style="background-color: #E57373; color: white;">#E57373</td>
+        <td>Crop disease outbreaks, pest warnings, advisory alerts</td>
+    </tr>
+    <tr>
+        <td><strong>Weather</strong></td>
+        <td>☀️</td>
+        <td style="background-color: #FFB74D;">#FFB74D</td>
+        <td>IMD forecasts, rainfall alerts, thunderstorm warnings</td>
+    </tr>
+    <tr>
+        <td><strong>Market</strong></td>
+        <td>📈</td>
+        <td style="background-color: #81C784;">#81C784</td>
+        <td>Mandi prices, MSP updates, procurement information</td>
+    </tr>
+    <tr>
+        <td><strong>Fertilizer</strong></td>
+        <td>🧪</td>
+        <td style="background-color: #64B5F6;">#64B5F6</td>
+        <td>Subsidy schemes, urea/DAP availability, price updates</td>
+    </tr>
+    <tr>
+        <td><strong>Seasonal Tips</strong></td>
+        <td>🌿</td>
+        <td style="background-color: #AED581;">#AED581</td>
+        <td>Crop advisories, sowing guides, irrigation tips</td>
+    </tr>
+    <tr>
+        <td><strong>Pest Control</strong></td>
+        <td>🐛</td>
+        <td style="background-color: #FF8A65;">#FF8A65</td>
+        <td>Pest management strategies, insect control methods</td>
+    </tr>
+    <tr>
+        <td><strong>Technology</strong></td>
+        <td>💻</td>
+        <td style="background-color: #9575CD;">#9575CD</td>
+        <td>Agritech innovations, smart farming, drone technology</td>
+    </tr>
+    <tr>
+        <td><strong>Soil Health</strong></td>
+        <td>🏔️</td>
+        <td style="background-color: #A1887F;">#A1887F</td>
+        <td>Soil testing programs, fertility advisories, organic matter</td>
+    </tr>
+</table>
+
+<h3>Personalization Engine</h3>
+
+<div class="section-summary">
+    <p>The personalization engine uses user profile data to customize the news feed. It considers <strong>crop type</strong>, <strong>region</strong>, and <strong>soil type</strong> to prioritize categories and boost content relevance.</p>
+</div>
+
+<h4>How Personalization Works</h4>
+
+<div class="highlight-box">
+    <h4>Step 1: Category Prioritization</h4>
+    <p>The system maps user profile to prioritized category list. Order determines relevance weight in scoring.</p>
+
+    <p><strong>Example User Profile:</strong></p>
+    <ul>
+        <li><code>crop_type = "Rice / Paddy"</code></li>
+        <li><code>region = "Odisha"</code></li>
+        <li><code>soil_type = "Alluvial Soil"</code></li>
+    </ul>
+
+    <p><strong>Prioritized Categories:</strong></p>
+    <ol>
+        <li>Weather (region boost)</li>
+        <li>Market (region boost)</li>
+        <li>Seasonal Tips</li>
+        <li>Disease Alert (crop boost)</li>
+        <li>Pest Control (crop boost)</li>
+        <li>Fertilizer (crop boost)</li>
+        <li>Soil Health (soil boost)</li>
+        <li>Technology</li>
+    </ol>
+</div>
+
+<h4>Relevance Scoring Algorithm</h4>
+
+<pre><code># Category Score
+# Each category gets a weight based on its position
+weight = num_categories - position_index
+
+# Article score = sum of weights for all matching categories
+for i, cat in enumerate(user_categories):
+    if cat in article.categories:
+        score += (len(user_categories) - i)
+
+# Content Boost
+# Extract high-signal terms from profile
+terms = [
+    ("Rice", 4),     # from crop_type
+    ("Paddy", 4),    # from crop_type
+    ("Odisha", 3),   # from region
+    ("Alluvial", 2)  # from soil_type
+]
+
+# Boost score when terms appear in title/description
+for term, weight in terms:
+    if term in (article.title + article.description).lower():
+        score += weight
+
+# Final Ranking
+articles.sort(
+    key=lambda a: (
+        category_score(a) + content_boost(a),  # Relevance
+        a.published_ts                          # Then by recency
+    ),
+    reverse=True
+)
+</code></pre>
+
+<h3>API Endpoints</h3>
+
+<table>
+    <tr>
+        <th>Endpoint</th>
+        <th>Method</th>
+        <th>Description</th>
+        <th>Parameters</th>
+    </tr>
+    <tr>
+        <td><code>/news/feed</code></td>
+        <td>GET</td>
+        <td>Fetch personalized or category-filtered news feed</td>
+        <td>user_id, category, page, per_page</td>
+    </tr>
+    <tr>
+        <td><code>/news/search</code></td>
+        <td>GET</td>
+        <td>Keyword search across all stored articles</td>
+        <td>q (required), page, per_page</td>
+    </tr>
+    <tr>
+        <td><code>/news/categories</code></td>
+        <td>GET</td>
+        <td>List all available categories with article counts</td>
+        <td>None</td>
+    </tr>
+    <tr>
+        <td><code>/news/refresh</code></td>
+        <td>POST</td>
+        <td>Manually trigger full news refresh (background)</td>
+        <td>None</td>
+    </tr>
+    <tr>
+        <td><code>/news/health</code></td>
+        <td>GET</td>
+        <td>System health check and article counts</td>
+        <td>None</td>
+    </tr>
+</table>
+
+<h4>Example API Response</h4>
+
+<pre><code>{
+  "status": "success",
+  "personalized": true,
+  "profile_summary": "Rice / Paddy · Odisha · Alluvial Soil",
+  "category": "all",
+  "categories_used": ["weather", "market", "seasonal_tips", ...],
+  "page": 1,
+  "per_page": 10,
+  "total": 78,
+  "has_more": true,
+  "last_refresh": "2026-03-24T06:00:00+05:30",
+  "count": 10,
+  "articles": [
+    {
+      "article_id": "a1b2c3d4e5f6...",
+      "title": "IMD Issues Heavy Rainfall Alert for Odisha",
+      "description": "The India Meteorological Department has issued...",
+      "content": "Full article content snippet...",
+      "url": "https://timesofindia.com/...",
+      "image_url": "https://...",
+      "source": "The Times of India",
+      "published_at": "2026-03-24T08:30:00+05:30",
+      "categories": ["weather", "seasonal_tips"]
+    }
+  ]
+}
+</code></pre>
+
+<h3>Frontend Implementation</h3>
+
+<h4>Home Screen News Section</h4>
+
+<div class="highlight-box">
+    <p><strong>Visual Components:</strong></p>
+    <ul>
+        <li><strong>Header Row:</strong> "Farm News 📰" + Refresh button</li>
+        <li><strong>Loading State:</strong> Skeleton cards with shimmer effect</li>
+        <li><strong>News Cards:</strong> Compact cards with category icon, badge, title, description</li>
+        <li><strong>Error State:</strong> Friendly error message + retry button</li>
+        <li><strong>Empty State:</strong> "No news available" message</li>
+    </ul>
+</div>
+
+<h4>News Card Design</h4>
+
+<div class="key-metrics">
+    <div class="metric-card">
+        <h4>📍 Layout</h4>
+        <p>52x52px icon (left)<br>Category badge (top)<br>Title (bold, 2 lines)<br>Description (2 lines)</p>
+    </div>
+    <div class="metric-card">
+        <h4>🎨 Styling</h4>
+        <p>Category-coded colors<br>Smooth fade transitions<br>Touch feedback</p>
+    </div>
+    <div class="metric-card">
+        <h4>🌐 Translation</h4>
+        <p>Auto-translate text<br>Regional languages<br>Fallback to English</p>
+    </div>
+    <div class="metric-card">
+        <h4>📱 Interaction</h4>
+        <p>Tap to open detail<br>Pull to refresh<br>Infinite scroll</p>
+    </div>
+</div>
+
+<h4>News Detail Screen</h4>
+
+<p>When users tap on a news card, they are taken to a full-screen detail view with:</p>
+
+<ul>
+    <li><strong>Category-themed header</strong> with large icon display</li>
+    <li><strong>Full article title</strong> (translated, multi-line)</li>
+    <li><strong>Metadata row:</strong> Source name + publish date</li>
+    <li><strong>Description box:</strong> Article summary in highlighted container</li>
+    <li><strong>Full content:</strong> Scrollable article text (translated)</li>
+    <li><strong>External link button:</strong> "Open Website" to view original source</li>
+</ul>
+
+<pre><code>// Flutter Implementation
+Future&lt;void&gt; _fetchNews() async {
+  final result = await ApiService.getNewsFeed(
+    userId: UserSession.instance.userId,
+    category: 'all',  // Personalized feed
+    page: 1,
+    perPage: 10,
+  );
+
+  if (result['status'] == 'success') {
+    final rawList = result['articles'] as List&lt;dynamic&gt;;
+    _articles = rawList
+        .map((e) =&gt; NewsArticle.fromJson(e))
+        .toList();
+  }
+}
+</code></pre>
+
+<h3>Data Flow</h3>
+
+<h4>Daily Refresh Workflow</h4>
+
+<div class="architecture-diagram">
+06:00 IST (Daily)
+     │
+     ├─> Trigger APScheduler job
+     │
+     ├─> For each category (in priority order):
+     │   │
+     │   ├─> [Parallel] Fetch from GNews API
+     │   │       │
+     │   │       └─> Query: category-specific keywords
+     │   │           Max: 10 articles
+     │   │           Rate limit: 1.2s delay
+     │   │
+     │   ├─> [Parallel] Fetch from SerpAPI
+     │   │       │
+     │   │       └─> Query: same keywords
+     │   │           Max: 10 articles
+     │   │
+     │   ├─> Deduplicate by URL
+     │   │
+     │   ├─> Normalize article format
+     │   │
+     │   └─> Upsert to MongoDB
+     │       │
+     │       └─> Auto-expire in 7 days (TTL)
+     │
+     └─> Update metadata collection
+         (last_refresh, article_count)
+</div>
+
+<h4>User Request Flow</h4>
+
+<div class="architecture-diagram">
+User opens app
+     │
+     ├─> Flutter calls ApiService.getNewsFeed()
+     │
+     ├─> API: GET /news/feed?user_id=...
+     │
+     ├─> Backend fetches user personalization
+     │   │   ├─> Primary: Call main backend
+     │   │   └─> Fallback: Query users collection
+     │
+     ├─> Map profile → prioritized categories
+     │
+     ├─> Query MongoDB articles collection
+     │   │   Filter: categories IN user_categories
+     │   │   Sort: category_score DESC, published_ts DESC
+     │   │
+     │   └─> Apply personalization scoring
+     │
+     ├─> Return paginated results
+     │
+     └─> Flutter displays news cards
+</div>
+
+<h3>Database Schema</h3>
+
+<h4>news_articles Collection</h4>
+
+<pre><code>{
+  article_id: "24-char-hash",           // SHA256 hash of URL
+  title: "Article title",
+  description: "Article summary",
+  content: "Full text snippet",
+  url: "https://source.com/article",
+  image_url: "https://...",
+  source: "The Hindu",
+  published_at: "2026-03-24T10:30:00+05:30",
+  published_ts: ISODate("2026-03-24T05:00:00Z"),
+  fetched_at: ISODate("2026-03-24T06:00:00Z"),
+  expires_at: ISODate("2026-03-31T06:00:00Z"),  // TTL: 7 days
+  categories: ["weather", "seasonal_tips"]      // Multi-category tagging
+}
+</code></pre>
+
+<h4>Database Indexes</h4>
+
+<table>
+    <tr>
+        <th>Index Type</th>
+        <th>Fields</th>
+        <th>Purpose</th>
+    </tr>
+    <tr>
+        <td>Unique</td>
+        <td><code>article_id</code></td>
+        <td>Deduplication - prevent duplicate articles</td>
+    </tr>
+    <tr>
+        <td>Compound</td>
+        <td><code>categories + published_ts</code></td>
+        <td>Fast category + date queries</td>
+    </tr>
+    <tr>
+        <td>TTL</td>
+        <td><code>expires_at</code></td>
+        <td>Auto-deletion after 7 days</td>
+    </tr>
+    <tr>
+        <td>Full-text</td>
+        <td><code>title (weight: 3) + description (weight: 1)</code></td>
+        <td>Keyword search functionality</td>
+    </tr>
+</table>
+
+<h3>Performance Optimizations</h3>
+
+<div class="key-metrics">
+    <div class="metric-card">
+        <h4>📦 Caching Strategy</h4>
+        <p>7-day MongoDB cache<br>No live API calls<br>Daily batch refresh</p>
+    </div>
+    <div class="metric-card">
+        <h4>⚡ Parallel Fetching</h4>
+        <p>GNews + SerpAPI parallel<br>~50% faster refresh<br>Thread-based execution</p>
+    </div>
+    <div class="metric-card">
+        <h4>📊 Quota Management</h4>
+        <p>Track daily API calls<br>Graceful quota exhaustion<br>Priority ordering</p>
+    </div>
+    <div class="metric-card">
+        <h4>🗂️ Database Indexes</h4>
+        <p>Compound index queries<br>Full-text search<br>Automatic TTL cleanup</p>
+    </div>
+</div>
+
+<h3>Error Handling</h3>
+
+<div class="warning-box">
+    <h4>⚠️ Backend Error Handling</h4>
+    <ul>
+        <li><strong>GNews quota exhaustion:</strong> Skip remaining categories gracefully</li>
+        <li><strong>API timeout:</strong> Fallback queries with different keywords</li>
+        <li><strong>MongoDB connection loss:</strong> Return cached results or error</li>
+        <li><strong>Network failures:</strong> Retry with exponential backoff</li>
+    </ul>
+</div>
+
+<div class="warning-box">
+    <h4>⚠️ Frontend Error Handling</h4>
+    <ul>
+        <li><strong>Network errors:</strong> Show retry button with friendly message</li>
+        <li><strong>Empty results:</strong> Display helpful empty state message</li>
+        <li><strong>Translation errors:</strong> Show original English text as fallback</li>
+        <li><strong>Invalid URLs:</strong> Validate before launching external browser</li>
+    </ul>
+</div>
+
+<h3>Multilingual Support</h3>
+
+<p>The news feed supports automatic translation to regional languages:</p>
+
+<pre><code>// Flutter Translation Widget
+TranslatedText(
+  article.title,
+  style: TextStyle(...),
+  maxLines: 2,
+)
+
+// Uses Google Translate API
+// Caches translations for performance
+// Falls back to original text on error
+</code></pre>
+
+<h3>Configuration</h3>
+
+<h4>Environment Variables</h4>
+
+<pre><code># News service backend
+NEWS_API_KEY=your_gnews_api_key
+SERPAPI_KEY=your_serpapi_key
+MAIN_BACKEND_BASE=http://127.0.0.1:5000
+
+# MongoDB
+DB_CONNECTION=mongodb+srv://...
+DB_NAME=cropintel_db
+
+# Tuning parameters
+ARTICLES_TTL_DAYS=7
+GNEWS_DAILY_QUOTA=10
+GNEWS_REQUEST_DELAY=1.2
+</code></pre>
+
+<h4>Running the News Service</h4>
+
+<pre><code># Install dependencies
+pip install flask flask-cors pymongo apscheduler requests
+
+# Start news service
+python backend/newsfeed.py
+
+# Service runs on http://0.0.0.0:5001
+# Daily refresh: 06:00 IST (00:30 UTC)
+</code></pre>
+
+<h3>Future Enhancements</h3>
+
+<div class="section-summary">
+    <h4>🚀 Planned Features</h4>
+    <ul>
+        <li><strong>Push Notifications:</strong> Critical alerts for severe weather and disease outbreaks</li>
+        <li><strong>Bookmarking:</strong> Save articles for offline reading with collections</li>
+        <li><strong>Social Sharing:</strong> Share to WhatsApp/Facebook with community discussions</li>
+        <li><strong>AI Summarization:</strong> LLM-generated bullet-point summaries in regional languages</li>
+        <li><strong>Advanced Personalization:</strong> Learn from reading patterns with A/B testing</li>
+        <li><strong>Analytics Dashboard:</strong> Engagement metrics and user feedback tracking</li>
+    </ul>
+</div>
+
+<div class="success-box">
+    <h4>✅ Key Benefits</h4>
+    <ul>
+        <li><strong>Timely Information:</strong> Daily fresh news relevant to farmers' needs</li>
+        <li><strong>Personalized Content:</strong> Smart ranking based on crop, region, and soil type</li>
+        <li><strong>Multi-Source Aggregation:</strong> Comprehensive coverage from multiple APIs</li>
+        <li><strong>Efficient Architecture:</strong> Minimizes API costs with intelligent caching</li>
+        <li><strong>Beautiful UI:</strong> Category-coded colors and smooth animations</li>
+        <li><strong>Scalable Design:</strong> Ready for millions of users with proper indexing</li>
+    </ul>
+</div>
+
+<hr>
+
+<div class="page-break"></div>
+
+<h2 id="iot-sensor-integration">IoT Sensor Integration & Real-time Data Collection</h2>
+
+<h3>IoT Architecture Overview</h3>
+
+<div class="section-summary">
+    <p>CropIntel integrates a comprehensive <strong>IoT sensor network</strong> using ESP32 microcontrollers to collect real-time agricultural data. This sensor data feeds directly into the AI models for enhanced crop monitoring and decision-making capabilities.</p>
+</div>
+
+<div class="architecture-diagram">
+┌─────────────────────────────────────────────────────────────┐
+│                    🌾 Field Sensors Network                 │
+│                                                             │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐     │
+│  │    DHT11     │  │    MQ-2      │  │ Soil Moisture│     │
+│  │ (Temp/Humid) │  │ Gas Sensor   │  │   Sensor     │     │
+│  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘     │
+│         │                 │                 │             │
+│         └─────────────────┼─────────────────┘             │
+│                           │                               │
+│                    ┌──────▼───────┐                       │
+│                    │   pH Sensor  │                       │
+│                    └──────┬───────┘                       │
+│                           │                               │
+└───────────────────────────┼───────────────────────────────┘
+                            │
+                    ┌───────▼────────┐
+                    │     ESP32      │
+                    │ Microcontroller│
+                    │                │
+                    │ • WiFi Module  │
+                    │ • Data Proc    │
+                    │ • BLE Beacon   │
+                    └───────┬────────┘
+                            │
+                    ┌───────▼────────┐
+                    │   Firebase     │
+                    │ Realtime DB    │
+                    │                │
+                    │ • Cloud Storage│
+                    │ • API Gateway  │
+                    │ • Real-time    │
+                    └───────┬────────┘
+                            │
+                    ┌───────▼────────┐
+                    │ CropIntel App  │
+                    │                │
+                    │ • Data Fetch   │
+                    │ • AI Analysis  │
+                    │ • Alerts       │
+                    └────────────────┘
+</div>
+
+<h3>CropIntel Farm Data Collection Process</h3>
+
+<div class="highlight-box">
+    <h4>🌾 Hardware Components</h4>
+    <ul>
+        <li><strong>DHT11</strong>: Temperature and Humidity sensor</li>
+        <li><strong>MQ-2</strong>: Gas sensor for air quality monitoring</li>
+        <li><strong>Soil Moisture Sensor</strong>: Monitors soil water content</li>
+        <li><strong>pH Sensor</strong>: Measures soil acidity levels</li>
+        <li><strong>ESP32</strong>: Microcontroller for data processing and transmission</li>
+    </ul>
+</div>
+
+<h4>Data Flow Process</h4>
+<ol>
+    <li><strong>Sensor Data Collection</strong>: ESP32 continuously reads data from all connected sensors (DHT11, MQ-2, soil moisture, and pH sensors)</li>
+    <li><strong>Cloud Transmission</strong>: ESP32 sends live sensor data to Firebase cloud database using secure WiFi connection</li>
+    <li><strong>API Integration</strong>: The CropIntel mobile app retrieves sensor data from Firebase using API key and database key authentication</li>
+    <li><strong>AI Model Integration</strong>: Collected farm data is fed directly to the AI model for intelligent crop analysis and recommendations</li>
+</ol>
+
+<div class="success-box">
+    <p>This real-time data collection system enables CropIntel to provide accurate, data-driven agricultural insights by combining physical field conditions with AI-powered analysis.</p>
+</div>
+
+<h3>Sensor Components Specification</h3>
+
+<h4>1. DHT11 Temperature & Humidity Sensor</h4>
+
+<div class="highlight-box">
+    <strong>Purpose</strong>: Environmental monitoring for crop growth optimization
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Parameter</th>
+            <th>Specification</th>
+            <th>Agricultural Application</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Temperature Range</td>
+            <td>0-50°C (±2°C accuracy)</td>
+            <td>Heat stress detection</td>
+        </tr>
+        <tr>
+            <td>Humidity Range</td>
+            <td>20-90% RH (±5% RH accuracy)</td>
+            <td>Disease risk assessment</td>
+        </tr>
+        <tr>
+            <td>Operating Voltage</td>
+            <td>3.0V to 5.5V</td>
+            <td>Low power consumption</td>
+        </tr>
+        <tr>
+            <td>Measurement Frequency</td>
+            <td>1Hz (once per second)</td>
+            <td>Real-time monitoring</td>
+        </tr>
+    </tbody>
+</table>
+
+<h5>Critical Applications:</h5>
+<ul>
+    <li><strong>Heat Stress Detection</strong> - Prevents crop damage from high temperatures</li>
+    <li><strong>Irrigation Scheduling</strong> - Optimizes water application timing</li>
+    <li><strong>Disease Risk Assessment</strong> - High humidity indicates fungal risk</li>
+    <li><strong>Pest Activity Prediction</strong> - Many pests are temperature/humidity dependent</li>
+    <li><strong>Harvesting Optimization</strong> - Determines optimal harvesting conditions</li>
+</ul>
+
+<h4>2. MQ-2 Gas Sensor</h4>
+
+<div class="highlight-box">
+    <strong>Purpose</strong>: Air quality monitoring and fire/smoke detection
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Parameter</th>
+            <th>Specification</th>
+            <th>Agricultural Application</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Detectable Gases</td>
+            <td>LPG, Smoke, Alcohol, Propane, Hydrogen, Methane, CO</td>
+            <td>Multi-gas detection capability</td>
+        </tr>
+        <tr>
+            <td>Detection Range</td>
+            <td>200-10000ppm</td>
+            <td>Wide sensitivity range</td>
+        </tr>
+        <tr>
+            <td>Operating Voltage</td>
+            <td>3.3V or 5V</td>
+            <td>ESP32 compatible</td>
+        </tr>
+        <tr>
+            <td>Response Time</td>
+            <td>&lt;10 seconds</td>
+            <td>Rapid alert capability</td>
+        </tr>
+    </tbody>
+</table>
+
+<h5>Critical Applications:</h5>
+<ul>
+    <li><strong>Fire Detection</strong> - Early warning system for field fires</li>
+    <li><strong>Air Quality Monitoring</strong> - Tracks pollution near farms</li>
+    <li><strong>Methane Emission Tracking</strong> - Important for livestock farms</li>
+    <li><strong>Smoke Detection</strong> - Monitors crop burning activities</li>
+    <li><strong>Industrial Pollution</strong> - Detects harmful gases from nearby sources</li>
+</ul>
+
+<h4>3. Soil Moisture Sensor</h4>
+
+<div class="highlight-box">
+    <strong>Purpose</strong>: Precision irrigation and water management
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Parameter</th>
+            <th>Specification</th>
+            <th>Agricultural Application</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Measurement Type</td>
+            <td>Capacitive (non-corrosive)</td>
+            <td>Long-term reliability in soil</td>
+        </tr>
+        <tr>
+            <td>Operating Voltage</td>
+            <td>3.3V to 5.5V</td>
+            <td>Low power operation</td>
+        </tr>
+        <tr>
+            <td>Moisture Range</td>
+            <td>0% to 100% soil saturation</td>
+            <td>Full range coverage</td>
+        </tr>
+        <tr>
+            <td>Response Time</td>
+            <td>&lt;1 second</td>
+            <td>Immediate reading capability</td>
+        </tr>
+    </tbody>
+</table>
+
+<h5>Critical Applications:</h5>
+<ul>
+    <li><strong>Automated Irrigation</strong> - Triggers watering when needed</li>
+    <li><strong>Water Conservation</strong> - Prevents over-watering</li>
+    <li><strong>Root Zone Monitoring</strong> - Ensures optimal root environment</li>
+    <li><strong>Drought Stress Prevention</strong> - Early warning for water stress</li>
+    <li><strong>Crop Stage Management</strong> - Different moisture needs per growth stage</li>
+</ul>
+
+<h4>4. pH Sensor</h4>
+
+<div class="highlight-box">
+    <strong>Purpose</strong>: Soil acidity monitoring for nutrient optimization
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Parameter</th>
+            <th>Specification</th>
+            <th>Agricultural Application</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>pH Range</td>
+            <td>0-14 pH</td>
+            <td>Full pH spectrum coverage</td>
+        </tr>
+        <tr>
+            <td>Accuracy</td>
+            <td>±0.1 pH</td>
+            <td>Precise nutrient management</td>
+        </tr>
+        <tr>
+            <td>Operating Temperature</td>
+            <td>0-60°C</td>
+            <td>Field condition tolerance</td>
+        </tr>
+        <tr>
+            <td>Response Time</td>
+            <td>&lt;1 minute</td>
+            <td>Quick soil assessment</td>
+        </tr>
+    </tbody>
+</table>
+
+<h5>Critical Applications:</h5>
+<ul>
+    <li><strong>Nutrient Availability</strong> - pH affects nutrient uptake</li>
+    <li><strong>Fertilizer Timing</strong> - Optimizes fertilizer application</li>
+    <li><strong>Soil Amendment</strong> - Determines lime/sulfur requirements</li>
+    <li><strong>Crop Selection</strong> - Matches crops to soil pH</li>
+    <li><strong>Heavy Metal Mobility</strong> - pH affects toxicity levels</li>
+</ul>
+
+<h3>ESP32 Integration Architecture</h3>
+
+<h4>Hardware Configuration</h4>
+<pre><code class="cpp">// ESP32 Pin Configuration for CropIntel IoT Node
+#define DHT11_PIN 4
+#define MQ2_ANALOG_PIN 36
+#define MQ2_DIGITAL_PIN 2
+#define SOIL_MOISTURE_PIN 39
+#define PH_SENSOR_PIN 35
+#define STATUS_LED 2
+#define BLE_BEACON_PIN 5
+
+// Required Libraries
+#include &lt;WiFi.h&gt;
+#include &lt;FirebaseESP32.h&gt;
+#include &lt;DHT.h&gt;
+#include &lt;BLEDevice.h&gt;
+#include &lt;ArduinoJson.h&gt;
+</code></pre>
+
+<h4>Data Processing Flow</h4>
+<pre><code class="cpp">void collectSensorData() {
+    SensorData data;
+
+    // DHT11 Temperature & Humidity
+    data.temperature = dht.readTemperature();
+    data.humidity = dht.readHumidity();
+
+    // MQ-2 Gas Sensor
+    data.gasLevel = analogRead(MQ2_ANALOG_PIN);
+    data.gasDigital = digitalRead(MQ2_DIGITAL_PIN);
+
+    // Soil Moisture (converted to percentage)
+    int soilRaw = analogRead(SOIL_MOISTURE_PIN);
+    data.soilMoisture = map(soilRaw, 0, 4095, 100, 0);
+
+    // pH Sensor (voltage to pH conversion)
+    float phVoltage = analogRead(PH_SENSOR_PIN) * 3.3 / 4095.0;
+    data.soilPH = 3.3 * phVoltage;
+
+    // Metadata
+    data.timestamp = getEpochTime();
+    data.deviceId = "ESP32_CROPINTEL_001";
+    data.fieldId = "FIELD_A1";
+
+    // Transmit data
+    sendToFirebase(data);
+    broadcastBLE(data);
+}
+</code></pre>
+
+<h3>Firebase Cloud Integration</h3>
+
+<h4>Real-time Database Structure</h4>
+<pre><code class="json">{
+  "sensor_readings": {
+    "ESP32_CROPINTEL_001": {
+      "1711288200": {
+        "temperature": 28.5,
+        "humidity": 65.2,
+        "gas_level": 245,
+        "soil_moisture": 45.8,
+        "soil_ph": 6.8,
+        "timestamp": 1711288200,
+        "field_id": "FIELD_A1",
+        "location": {
+          "latitude": 12.9716,
+          "longitude": 77.5946
+        }
+      }
+    }
+  },
+  "device_config": {
+    "ESP32_CROPINTEL_001": {
+      "reading_interval": 300,
+      "calibration": {
+        "ph_offset": 0.2,
+        "moisture_dry": 850,
+        "moisture_wet": 400
+      },
+      "alerts": {
+        "temp_max": 35,
+        "temp_min": 5,
+        "humidity_max": 85,
+        "moisture_min": 20
+      }
+    }
+  }
+}
+</code></pre>
+
+<h3>Enhanced AI Analysis with Sensor Context</h3>
+
+<div class="warning-box">
+    <h4>🧠 AI Enhancement with Environmental Data</h4>
+    <p>The integration of real-time sensor data significantly enhances the AI's diagnostic capabilities by providing environmental context that affects disease development, crop stress, and treatment effectiveness.</p>
+</div>
+
+<h4>Enhanced Disease Detection Algorithm</h4>
+<pre><code class="python"># Enhanced AI endpoint with sensor data integration
+@app.post("/analyze-plant-with-sensors")
+async def analyze_plant_with_sensors(
+    file: UploadFile = File(...),
+    device_id: str = Form(...),
+    field_id: str = Form(...)
+):
+    # 1. Standard image analysis
+    image_analysis = await analyze_plant_image(file)
+
+    # 2. Fetch current sensor data from Firebase
+    sensor_data = await fetch_firebase_sensor_data(device_id)
+
+    # 3. Enhanced AI prompt with environmental context
+    enhanced_prompt = f"""
+    Analyze this crop image considering environmental conditions:
+
+    Visual Analysis: {image_analysis}
+
+    Environmental Context:
+    - Temperature: {sensor_data['temperature']}°C
+    - Humidity: {sensor_data['humidity']}%
+    - Soil Moisture: {sensor_data['soil_moisture']}%
+    - Soil pH: {sensor_data['soil_ph']}
+    - Air Quality: {sensor_data['gas_level']} ppm
+
+    Provide enhanced analysis considering:
+    1. How environment affects disease likelihood
+    2. Stress factors beyond visible symptoms
+    3. Treatment timing based on conditions
+    4. Irrigation and nutrition needs
+    """
+
+    # 4. Generate contextual recommendations
+    enhanced_analysis = await query_ollama_with_context(enhanced_prompt)
+
+    return {
+        "disease_analysis": enhanced_analysis,
+        "environmental_factors": sensor_data,
+        "risk_assessment": calculate_environmental_risk(sensor_data),
+        "recommendations": generate_smart_recommendations(sensor_data)
+    }
+</code></pre>
+
+<h3>Smart Irrigation & Alert System</h3>
+
+<div class="key-metrics">
+    <div class="metric-card">
+        <h4>🌡️ Temperature Alerts</h4>
+        <p>&gt;35°C: Heat stress warning<br>&lt;5°C: Frost protection needed</p>
+    </div>
+    <div class="metric-card">
+        <h4>💧 Moisture Alerts</h4>
+        <p>&lt;20%: Irrigation required<br>&gt;80%: Drainage needed</p>
+    </div>
+    <div class="metric-card">
+        <h4>🌿 pH Alerts</h4>
+        <p>&lt;5.5: Add lime<br>&gt;8.0: Add sulfur</p>
+    </div>
+    <div class="metric-card">
+        <h4>🌬️ Air Quality</h4>
+        <p>&gt;500ppm: Pollution detected<br>Fire risk assessment</p>
+    </div>
+</div>
+
+<h3>Integration Benefits</h3>
+
+<div class="section-summary">
+    <h4>🎯 Complete Precision Agriculture Platform</h4>
+    <p>The IoT sensor integration transforms CropIntel from an AI diagnostic tool into a comprehensive precision agriculture platform that provides:</p>
+
+    <ul>
+        <li><strong>Real-time Environmental Monitoring</strong> - 24/7 field condition tracking</li>
+        <li><strong>Predictive Analytics</strong> - Early warning systems for crop stress</li>
+        <li><strong>Automated Decision Making</strong> - AI-powered farming recommendations</li>
+        <li><strong>Resource Optimization</strong> - Efficient use of water, fertilizers, and pesticides</li>
+        <li><strong>Risk Mitigation</strong> - Proactive management of environmental threats</li>
+        <li><strong>Data-Driven Insights</strong> - Historical analysis for continuous improvement</li>
+    </ul>
+</div>
+
+<hr>
+
+<div class="success-box">
+    <h3>📝 Instructions for Converting to Word Document</h3>
+    <ol>
+        <li><strong>Open Microsoft Word</strong></li>
+        <li><strong>Go to File → Open</strong></li>
+        <li><strong>Select this HTML file</strong> (<code>CropIntel_Technical_Documentation.html</code>)</li>
+        <li><strong>Word will open the file</strong> with all formatting preserved</li>
+        <li><strong>Save as Word Document</strong>: Go to File → Save As → Choose "Word Document (.docx)"</li>
+        <li><strong>Optional</strong>: Adjust page margins, add headers/footers, or modify styles as needed</li>
+    </ol>
+</div>
+
+<div class="highlight-box">
+    <p><strong>Document Generation Info:</strong></p>
+    <ul>
+        <li><strong>Generated</strong>: March 24, 2026</li>
+        <li><strong>Project</strong>: CropIntel AI-Powered Agricultural Assistant</li>
+        <li><strong>Version</strong>: 1.0</li>
+        <li><strong>Total Pages</strong>: Comprehensive technical documentation</li>
+    </ul>
+</div>
+
+</body>
+</html>

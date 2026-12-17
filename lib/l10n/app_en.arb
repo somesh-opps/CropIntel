@@ -1,0 +1,273 @@
+{
+  "appTitle": "CropIntel",
+
+  "selectLanguageTitle": "Select language",
+  "selectLanguageSubtitle": "Choose your preferred language before login.",
+  "continueButton": "Continue",
+
+  "loginWelcomeBack": "Welcome Back",
+  "loginSubtitle": "Log in to continue with\nCropIntel AI",
+  "loginEmailOrUsernameLabel": "Email or Username",
+  "loginEmailOrUsernameHint": "Email or username",
+  "loginPasswordLabel": "Password",
+  "loginPasswordHint": "Enter password",
+  "loginButton": "Log In",
+  "loginForgotPassword": "Forgot Password?",
+  "loginNoAccount": "Don’t have an account?",
+  "loginSignUp": "Sign Up",
+  "loginEnterCredentialsError": "Please enter your credentials.",
+  "loginFailed": "Login failed.",
+
+  "homeHello": "Hello, {name}",
+  "@homeHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeHowAssist": "How can I assist you right now?",
+  "homeTalkWithCropIntel": "Talk with\nCropIntel",
+  "homeChatWithCropIntel": "Chat with\nCropIntel",
+  "homeSearchByImage": "Search By\nImage",
+  "homeFarmNews": "Farm News",
+  "homeRefresh": "Refresh",
+  "homeNoNews": "No news available at the moment.",
+  "homeTapToReadFullArticle": "Tap to read full article",
+  "homeTryAgain": "Try Again",
+  "homeFailedToLoadNews": "Failed to load news",
+  "homeNewsConnectionError": "Could not connect to the news server.\nMake sure the backend is running on port 5000.",
+
+  "catDiseaseAlert": "Disease Alert",
+  "catWeather": "Weather",
+  "catMarket": "Market",
+  "catFertilizer": "Fertilizer",
+  "catSeasonalTips": "Seasonal Tips",
+  "catPestControl": "Pest Control",
+  "catTechnology": "Technology",
+  "catSoilHealth": "Soil Health",
+
+  "weatherTitle": "Weather",
+  "weatherSectionAlerts": "Alerts",
+  "weatherSectionToday": "Today",
+  "weatherSectionForecast": "Forecast",
+  "weatherErrorLoadProfile": "Unable to load profile.",
+  "weatherErrorSetRegion": "Please set your Region/State in Personalization to view weather.",
+  "weatherErrorLoadWeather": "Failed to load weather.",
+  "weatherNoCurrentData": "No current weather data.",
+  "weatherCurrentConditions": "Current conditions",
+  "weatherFeelsNoValue": "Feels —",
+  "weatherFeels": "Feels {temp}°C",
+  "@weatherFeels": {"placeholders": {"temp": {"type": "int"}}},
+  "weatherMetricTemp": "Temp",
+  "weatherMetricHumidity": "Humidity",
+  "weatherMetricWind": "Wind",
+  "weatherNoForecastData": "No forecast data.",
+  "weatherRain": "Rain {pop}",
+  "@weatherRain": {"placeholders": {"pop": {"type": "String"}}},
+  "weatherAlertFallback": "Weather Alert",
+
+  "newsReadFullArticle": "Read Full Article",
+  "newsOpenWebsite": "Open Full Website",
+  "newsPoweredBy": "Powered by GNews · CropIntel",
+  "newsSourcePoweredBy": "Source: {source} · Powered by GNews",
+  "@newsSourcePoweredBy": {
+    "placeholders": {
+      "source": {"type": "String"}
+    }
+  },
+
+  "profileMyProfileTitle": "My Profile",
+  "profileEditButton": "Edit",
+  "profileSaveButton": "Save",
+  "profileSavedToast": "Profile saved!",
+  "profileIdPrefix": "ID: {id}",
+  "@profileIdPrefix": {
+    "placeholders": {
+      "id": {"type": "String"}
+    }
+  },
+  "profileAccountDetailsSection": "Account Details",
+  "profilePreferencesSection": "Preferences",
+  "profileLanguageTitle": "Language",
+  "profileLanguageSubtitle": "Change app language",
+  "profileUserIdLabel": "User ID",
+  "profileFullNameLabel": "Full Name",
+  "profileEmailAddressLabel": "Email Address",
+  "profilePhoneNumberLabel": "Phone Number",
+  "profileLocationLabel": "Location",
+  "profileEditPreferencesTitle": "Edit Preferences",
+  "profileEditPreferencesSubtitle": "Gender · Age · Category",
+  "profileSignOutButton": "Sign Out",
+  "profileReadOnlyBadge": "READ ONLY",
+  "profilePhotoUpdatedToast": "Profile photo updated!",
+  "profileUploadFailedToast": "Upload failed",
+  "profileErrorToast": "Error: {error}",
+  "@profileErrorToast": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+
+  "chatHeaderTitle": "CropIntel AI",
+  "chatWelcomeTitle": "Welcome to CropIntel",
+  "chatWelcomeMessage": "Hello! I'm CropIntel AI 🌿\nHow can I help you with your crops today?",
+  "chatNewChatTitle": "New Chat",
+  "chatNewChatButton": "New Chat",
+  "chatTitleFallback": "Chat",
+  "chatRecentLabel": "RECENT",
+  "chatHintAskAboutCrops": "Ask about your crops...",
+  "chatFarmerFallback": "Farmer",
+  "chatCountChats": "{count, plural, =1{1 chat} other{{count} chats}}",
+  "@chatCountChats": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "chatSorryNoResponse": "Sorry, I could not generate a response.",
+  "chatAiServerHttpError": "The AI server returned an error (HTTP {code}). Please try again.",
+  "@chatAiServerHttpError": {
+    "placeholders": {
+      "code": {"type": "int"}
+    }
+  },
+  "chatAiServerUnreachable": "Could not reach the AI server. Make sure the local server is running and accessible on this network.",
+  "chatErrorOccurred": "An error occurred: {error}",
+  "@chatErrorOccurred": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "chatAnalyzePlantImageTitle": "Analyze Plant Image",
+  "chatAnalyzePlantImageSubtitle": "Select a photo of your plant for AI disease diagnosis",
+  "chatTakePhoto": "Take a Photo",
+  "chatChooseFromGallery": "Choose from Gallery",
+  "chatPlantDiseaseScanTitle": "Plant Disease Scan",
+  "chatNoDiagnosisReturned": "No diagnosis returned.",
+  "chatAnalyzeImageHttpError": "Error analyzing image (HTTP {code}).\nPlease check the server logs.",
+  "@chatAnalyzeImageHttpError": {
+    "placeholders": {
+      "code": {"type": "int"}
+    }
+  },
+
+  "chatImagePreviewTitle": "Image Preview",
+  "chatAddInstructionLabel": "Add instructions (optional)",
+  "chatInstructionPlaceholder": "E.g., \"Check for disease\", \"What crop is this?\"...",
+  "chatCancelButton": "Cancel",
+  "chatSendButton": "Send",
+
+  "forgotPasswordTitle": "Forgot Password",
+  "forgotPasswordSubtitle": "Reset your password in a few steps.",
+  "forgotPasswordEmailAddressLabel": "Email Address",
+  "forgotPasswordSendOtp": "Send OTP",
+  "forgotPasswordEnter6DigitCode": "Enter the 6-digit code",
+  "forgotPasswordResendOtp": "Resend OTP",
+  "forgotPasswordVerifyOtp": "Verify OTP",
+  "forgotPasswordNewPasswordLabel": "New Password",
+  "forgotPasswordConfirmPasswordLabel": "Confirm Password",
+  "forgotPasswordResetPassword": "Reset Password",
+  "forgotPasswordBackToLogin": "Back to Login",
+
+  "forgotPasswordErrorEnterEmail": "Please enter your email.",
+  "forgotPasswordErrorSendOtpFailed": "Failed to send OTP.",
+  "forgotPasswordErrorEnterCompleteOtp": "Please enter the complete OTP.",
+  "forgotPasswordErrorInvalidOtp": "Invalid OTP.",
+  "forgotPasswordErrorFillBothPasswords": "Please fill in both password fields.",
+  "forgotPasswordErrorPasswordsDoNotMatch": "Passwords do not match.",
+  "forgotPasswordErrorPasswordTooShort": "Password must be at least 6 characters.",
+  "forgotPasswordErrorResetFailed": "Failed to reset password.",
+
+  "signupTitleCreateAccount": "Create Account",
+  "signupTitleVerifyEmail": "Verify Email",
+  "signupSubtitleCreateAccount": "Create your account to get started.",
+  "signupSubtitleOtpSentTo": "We sent an OTP to {email}",
+  "@signupSubtitleOtpSentTo": {
+    "placeholders": {
+      "email": {"type": "String"}
+    }
+  },
+  "signupButtonSendOtp": "Send OTP",
+  "signupButtonCreateAccount": "Create Account",
+  "signupBackToEditDetails": "Back to edit details",
+  "signupAlreadyHaveAccount": "Already have an account? ",
+  "signupLoginLink": "Log In",
+  "signupFullNameLabel": "Full Name",
+  "signupFullNameHint": "Enter your full name",
+  "signupUsernameLabel": "Username",
+  "signupUsernameHint": "Choose a username",
+  "signupEmailLabel": "Email",
+  "signupEmailHint": "Enter your email",
+  "signupPasswordHint": "Enter password",
+  "signupErrorFillAllFields": "Please fill in all fields.",
+  "signupErrorRegistrationFailed": "Registration failed.",
+
+  "personalizationStepLabel": "Step {step} of {total}",
+  "@personalizationStepLabel": {
+    "placeholders": {
+      "step": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "personalizationSkip": "Skip",
+  "personalizationSkipPersonalization": "Skip Personalization",
+  "personalizationSaveFinishButton": "Save & Finish",
+
+  "personalizationBasicInfoTitle": "Basic Information",
+  "personalizationBasicInfoSubtitle": "Tell us a bit about you.",
+  "personalizationYourAgeLabel": "Your Age",
+  "personalizationAgeHint": "Enter your age",
+  "personalizationGenderLabel": "Gender",
+  "personalizationGenderMale": "Male",
+  "personalizationGenderFemale": "Female",
+  "personalizationGenderOther": "Other",
+
+  "personalizationPrimaryCropTitle": "Primary Crop",
+  "personalizationPrimaryCropSubtitle": "Select the crop you grow most.",
+  "personalizationCropRiceLabel": "Rice",
+  "personalizationCropRiceDesc": "Paddy and rice cultivation",
+  "personalizationCropWheatLabel": "Wheat",
+  "personalizationCropWheatDesc": "Wheat and similar cereals",
+  "personalizationCropMaizeLabel": "Maize",
+  "personalizationCropMaizeDesc": "Corn and maize crops",
+  "personalizationCropSugarcaneLabel": "Sugarcane",
+  "personalizationCropSugarcaneDesc": "Sugarcane cultivation",
+  "personalizationCropCottonLabel": "Cotton",
+  "personalizationCropCottonDesc": "Cotton crop",
+  "personalizationCropPulsesLabel": "Pulses",
+  "personalizationCropPulsesDesc": "Lentils, beans, and pulses",
+  "personalizationCropOilseedsLabel": "Oilseeds",
+  "personalizationCropOilseedsDesc": "Mustard, groundnut, and oilseed crops",
+  "personalizationCropVegetablesLabel": "Vegetables",
+  "personalizationCropVegetablesDesc": "Vegetable farming",
+  "personalizationCropFruitsLabel": "Fruits",
+  "personalizationCropFruitsDesc": "Fruit orchards and cultivation",
+  "personalizationCropOtherLabel": "Other",
+  "personalizationCropOtherDesc": "Any other crop",
+
+  "personalizationRegionTitle": "Your Region",
+  "personalizationRegionSubtitle": "Help us personalize weather and advice.",
+  "personalizationRegionHint": "Enter your region/state",
+
+  "personalizationSoilTypeTitle": "Soil Type",
+  "personalizationSoilTypeSubtitle": "Select the soil type in your fields.",
+  "personalizationSoilAlluvialLabel": "Alluvial",
+  "personalizationSoilAlluvialDesc": "Fertile river-deposited soil",
+  "personalizationSoilBlackLabel": "Black",
+  "personalizationSoilBlackDesc": "Black cotton soil, rich in clay",
+  "personalizationSoilRedLabel": "Red",
+  "personalizationSoilRedDesc": "Red soil, often well-drained",
+  "personalizationSoilLateriteLabel": "Laterite",
+  "personalizationSoilLateriteDesc": "Laterite soil, iron-rich",
+  "personalizationSoilSandyLabel": "Sandy",
+  "personalizationSoilSandyDesc": "Sandy soil with high drainage",
+  "personalizationSoilMountainLabel": "Mountain",
+  "personalizationSoilMountainDesc": "Mountain/hill soil",
+
+  "personalizationErrorAgeAndGender": "Please enter a valid age and select a gender.",
+  "personalizationErrorSelectCrop": "Please select a crop type.",
+  "personalizationErrorEnterRegion": "Please enter your region.",
+  "personalizationErrorSelectSoil": "Please select a soil type.",
+  "personalizationErrorInvalidAge": "Please enter a valid age.",
+  "personalizationErrorSaveFailedCanSkip": "Failed to save. You can still skip personalization."
+}
